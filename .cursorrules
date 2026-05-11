@@ -1,0 +1,18 @@
+# 智能药箱 (Smart Medicine Box) - 架构师开发规范
+
+## 1. 核心技术栈
+- 微信小程序原生开发 (WXML, WXSS, JS)
+- UI 框架：全量使用 **TDesign Miniprogram** (必须使用 `t-` 开头的组件，禁止使用原生丑陋标签)
+- 后端服务：微信云开发 (Cloud Base)
+
+## 2. 硬件蓝牙 (BLE) 规范【极度重要】
+- **单例模式**：所有的底层 `wx.xxxBLE` 原生 API 调用，必须且只能封装在 `utils/bleService.js` 中。
+- **页面调用**：任何页面（如 `my` 或 `device`）需要操作蓝牙时，只能通过 `const bleService = require('../../utils/bleService.js')` 引入单例，调用其封装好的高层方法（如 `connect`, `setAlarm`），**严禁在页面 JS 中直接写底层的蓝牙 API**。
+
+## 3. UI 与布局规范
+- 全局启用了沉浸式导航栏 (`navigationStyle: "custom"` 和 `custom-navbar` 组件)。
+- **防遮挡原则**：所有新页面的最外层容器，必须设置 `padding-top`（通过获取状态栏高度动态计算，或预设安全距离），防止页面顶部内容被导航栏遮挡。
+
+## 4. 修改代码原则
+- 在修改现有逻辑前，必须先通读相关依赖文件。
+- **只做精准重构，绝不盲目覆写**：保留已有的核心业务逻辑（如 Family ID 生成、扫码解析、地图 API）。
